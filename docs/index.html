@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kassa — деньги и налоги фрилансера</title>
+<meta name="description" content="Учёт доходов, расходов и налогов для самозанятых. Один HTML-файл, работает без интернета и подписок.">
+<style>
+  :root{--red:#d62b1f;--ink:#121110;--paper:#ebe7e1;--card:#fff;--mute:#5c5853}
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+  a{color:inherit}
+  .top{background:var(--red);color:#fff;padding:48px 20px 120px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:44px;letter-spacing:-.02em}
+  .mark{width:52px;height:52px;border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:32px;font-weight:900}
+  .top p{font-size:22px;max-width:620px;margin:18px 0 28px}
+  .btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px}
+  .btn.dark{background:var(--ink);color:#fff}
+  .langs{float:right;font-size:15px;opacity:.9}
+  .langs a{margin-left:10px}
+  .shot{margin-top:-90px;padding:0 20px}
+  .shot img{width:100%;max-width:1040px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:56px 20px 8px}
+  .f{background:var(--card);border-radius:14px;padding:22px 24px}
+  .f h3{margin:0 0 6px;font-size:19px}
+  .f p{margin:0;color:var(--mute)}
+  .phone{display:flex;gap:40px;align-items:center;flex-wrap:wrap;padding:48px 20px}
+  .phone img{width:280px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.15)}
+  .phone div{flex:1;min-width:260px}
+  .phone h2,.buy h2{font-size:30px;margin:0 0 10px;letter-spacing:-.01em}
+  .buy{background:var(--ink);color:#fff;text-align:center;padding:60px 20px;margin-top:20px}
+  .buy p{color:#c9c4bd;margin:0 0 26px}
+  .buy .btn{background:var(--red);color:#fff}
+  footer{text-align:center;color:var(--mute);font-size:14px;padding:24px}
+  [lang-en]{display:none}
+  body.en [lang-en]{display:revert}
+  body.en [lang-ru]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="langs"><a href="#" onclick="document.body.classList.remove('en');return false">RU</a><a href="#" onclick="document.body.classList.add('en');return false">EN</a></div>
+    <div class="logo"><span class="mark">K</span>Kassa</div>
+    <p lang-ru>Деньги и налоги фрилансера под контролем. Без бухгалтера и подписок.</p>
+    <p lang-en>Your freelance money and taxes, under control. No accountant, no subscription.</p>
+    <a class="btn" href="ССЫЛКА_НА_ПОКУПКУ"><span lang-ru>Купить Kassa</span><span lang-en>Get Kassa</span></a>
+  </div>
+</header>
+
+<div class="shot"><img src="screens/kassa-desktop.png" alt="Kassa"></div>
+
+<section class="wrap grid">
+  <div class="f"><h3 lang-ru>Налог считается сам</h3><h3 lang-en>Tax worked out for you</h3>
+    <p lang-ru>Выберите страну, и Kassa подставит ставку. Россия, Узбекистан или своя ставка.</p>
+    <p lang-en>Pick your country and Kassa sets the rate. Russia, Uzbekistan or a custom rate.</p></div>
+  <div class="f"><h3 lang-ru>Сроки и лимит</h3><h3 lang-en>Deadlines and limits</h3>
+    <p lang-ru>Сколько заплатить и до какого числа. Сколько осталось до годового лимита.</p>
+    <p lang-en>How much to pay and by when. How far you are from the yearly limit.</p></div>
+  <div class="f"><h3 lang-ru>Забытые чеки</h3><h3 lang-en>Missing receipts</h3>
+    <p lang-ru>Kassa покажет поступления без чека, пока за них не пришёл штраф.</p>
+    <p lang-en>See payments without a receipt before they turn into a fine.</p></div>
+  <div class="f"><h3 lang-ru>Без интернета</h3><h3 lang-en>Works offline</h3>
+    <p lang-ru>Один HTML-файл. Данные хранятся только у вас, никаких серверов.</p>
+    <p lang-en>One HTML file. Your data stays with you, no servers involved.</p></div>
+  <div class="f"><h3 lang-ru>CSV и резервная копия</h3><h3 lang-en>CSV and backup</h3>
+    <p lang-ru>Выгрузка для таблиц и перенос данных на другое устройство.</p>
+    <p lang-en>Export for spreadsheets, move your data to another device.</p></div>
+  <div class="f"><h3 lang-ru>8 языков</h3><h3 lang-en>8 languages</h3>
+    <p lang-ru>Русский, узбекский, английский, немецкий, французский, испанский, итальянский, польский.</p>
+    <p lang-en>English, German, French, Spanish, Italian, Polish, Russian, Uzbek.</p></div>
+</section>
+
+<section class="wrap phone">
+  <img src="screens/kassa-phone.png" alt="Kassa на телефоне">
+  <div>
+    <h2 lang-ru>В кармане тоже</h2><h2 lang-en>In your pocket too</h2>
+    <p lang-ru>Откройте файл на телефоне, и записывайте оплату сразу, как она пришла. Одна кнопка внизу экрана.</p>
+    <p lang-en>Open the file on your phone and log a payment the moment it arrives. One button at the bottom of the screen.</p>
+  </div>
+</section>
+
+<section class="buy">
+  <h2 lang-ru>Один раз и навсегда</h2><h2 lang-en>Pay once, keep it</h2>
+  <p lang-ru>Без подписки. Файл ваш, обновления бесплатно.</p>
+  <p lang-en>No subscription. The file is yours.</p>
+  <a class="btn" href="ССЫЛКА_НА_ПОКУПКУ"><span lang-ru>Купить Kassa</span><span lang-en>Get Kassa</span></a>
+</section>
+
+<footer>© 2026 Kassa</footer>
+<script>if(/^en/.test(navigator.language)&&!/^ru|^uz/.test(navigator.language))document.body.classList.add('en')</script>
+</body>
+</html>
