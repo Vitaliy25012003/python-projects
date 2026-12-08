@@ -21,7 +21,7 @@ Kassa появилась из простой задачи: считать нал
 
 ### Что умеет
 
-- **Считает налог сам.** Выбираете страну, Kassa подставляет ставку. Есть пресеты для самозанятых в России (НПД, с учётом вычета 10 000 ₽) и в Узбекистане, а также своя ставка для любой страны.
+- **Считает налог сам.** Выбираете страну, Kassa подставляет ставку. Есть пресеты для самозанятых в Узбекистане и в России (НПД, с учётом вычета 10 000 ₽), а также своя ставка для любой страны.
 - **Напоминает о сроках.** Сколько заплатить и до какого числа, сколько дней осталось. Оплаченные периоды отмечаются галочкой.
 - **Следит за годовым лимитом.** Показывает, сколько лимита уже использовано, и прогнозирует, когда он закончится при нынешнем темпе.
 - **Ловит забытые чеки.** Отдельно показывает поступления, по которым не выбит чек.
@@ -56,7 +56,7 @@ Kassa keeps track of income, expenses and taxes for freelancers and the self-emp
 
 ### What it does
 
-- **Works out the tax for you.** Pick your country and Kassa sets the rate. Presets for the self-employed in Russia and Uzbekistan, plus a custom rate for anywhere else.
+- **Works out the tax for you.** Pick your country and Kassa sets the rate. Presets for the self-employed in Uzbekistan and Russia, plus a custom rate for anywhere else.
 - **Reminds you of deadlines.** How much to pay, by when, and how many days are left. Tick periods off as you pay them.
 - **Watches the yearly limit** and projects when you will hit it at your current pace.
 - **Catches missing receipts** by listing payments you have not issued a receipt for.
