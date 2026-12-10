@@ -3,92 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kassa — деньги и налоги фрилансера</title>
-<meta name="description" content="Учёт доходов, расходов и налогов для самозанятых. Один HTML-файл, работает без интернета и подписок.">
+<title>nyxmade — программы и Telegram-боты</title>
+<meta name="description" content="Kassa, Kuy, Hisob, Ish, Sarrof, So'z, Navbat: небольшие программы и Telegram-боты на русском, узбекском и английском.">
+<meta property="og:title" content="nyxmade">
+<meta property="og:description" content="Программы и Telegram-боты, которые просто работают">
+<meta property="og:image" content="img/social-preview.jpg">
 <style>
-  :root{--red:#d62b1f;--ink:#121110;--paper:#ebe7e1;--card:#fff;--mute:#5c5853}
+  :root{--bg:#111112;--card:#18181a;--line:#2a2a2d;--txt:#e7e7e9;--mute:#8d8d92;--silver:linear-gradient(115deg,#8d8d90 0%,#fafafa 30%,#bdbdc0 48%,#fff 62%,#8a8a8d 100%)}
   *{box-sizing:border-box}
-  body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   a{color:inherit}
-  .top{background:var(--red);color:#fff;padding:48px 20px 120px}
-  .wrap{max-width:1040px;margin:0 auto}
-  .logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:44px;letter-spacing:-.02em}
-  .mark{width:52px;height:52px;border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:32px;font-weight:900}
-  .top p{font-size:22px;max-width:620px;margin:18px 0 28px}
-  .btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px}
-  .btn.dark{background:var(--ink);color:#fff}
-  .langs{float:right;font-size:15px;opacity:.9}
-  .langs a{margin-left:10px}
-  .shot{margin-top:-90px;padding:0 20px}
-  .shot img{width:100%;max-width:1040px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:56px 20px 8px}
-  .f{background:var(--card);border-radius:14px;padding:22px 24px}
-  .f h3{margin:0 0 6px;font-size:19px}
-  .f p{margin:0;color:var(--mute)}
-  .phone{display:flex;gap:40px;align-items:center;flex-wrap:wrap;padding:48px 20px}
-  .phone img{width:280px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.15)}
-  .phone div{flex:1;min-width:260px}
-  .phone h2,.buy h2{font-size:30px;margin:0 0 10px;letter-spacing:-.01em}
-  .buy{background:var(--ink);color:#fff;text-align:center;padding:60px 20px;margin-top:20px}
-  .buy p{color:#c9c4bd;margin:0 0 26px}
-  .buy .btn{background:var(--red);color:#fff}
-  footer{text-align:center;color:var(--mute);font-size:14px;padding:24px}
-  [lang-en]{display:none}
-  body.en [lang-en]{display:revert}
-  body.en [lang-ru]{display:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px;letter-spacing:.08em;color:var(--mute)}
+  nav b{color:var(--txt);letter-spacing:.38em;font-weight:500}
+  nav a{text-decoration:none;margin-left:22px}
+  nav a:hover{color:var(--txt)}
+  .lang a{margin-left:10px}
+  header{position:relative;padding:90px 0 110px;background:radial-gradient(ellipse at 25% 40%,#2a2a2c 0%,#161617 55%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+  .mark{font-size:220px;font-weight:200;line-height:.9;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:48px;flex:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+  h1{margin:30px 0 8px;font-weight:500;font-size:54px;letter-spacing:.32em}
+  .lead{color:var(--mute);font-size:21px;max-width:560px;margin:0 0 30px}
+  .btn{display:inline-block;border:1px solid #5a5a5e;border-radius:999px;padding:12px 24px;text-decoration:none;font-size:15px;letter-spacing:.04em;transition:.2s}
+  .btn:hover{background:#fff;color:#111;border-color:#fff}
+  .btn.solid{background:#e9e9ea;color:#111;border-color:#e9e9ea}
+  .hero{display:flex;align-items:center}
+  section{padding:80px 0 30px}
+  h2{font-weight:500;font-size:14px;letter-spacing:.3em;color:var(--mute);margin:0 0 30px;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+  .card h3{margin:0 0 2px;font-size:24px;font-weight:600}
+  .card .what{color:var(--mute);font-size:14px;margin-bottom:14px}
+  .card p{margin:0 0 20px;color:#c4c4c8;font-size:15.5px;flex:1}
+  .card img{width:100%;border-radius:10px;margin-bottom:18px;border:1px solid var(--line)}
+  .tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .live{color:#e9e9ea;border-color:#5a5a5e}
+  .wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+  .wide img{margin:0}
+  footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0 50px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  [data-en]{display:none}
+  body.en [data-en]{display:revert}
+  body.en [data-ru]{display:none}
+  @media(max-width:720px){.hero{display:block}.lead{font-size:18px}.btn{margin:4px 6px 4px 0 !important}.mark{font-size:120px;margin-right:24px}h1{font-size:34px;margin-top:14px}.wide{grid-template-columns:1fr}nav .links{display:none}header{padding:50px 0 70px}}
 </style>
 </head>
 <body>
-<header class="top">
+<div class="wrap">
+  <nav><b>NYXMADE</b><span><span class="links"><a href="#work"><span data-ru>Проекты</span><span data-en>Work</span></a><a href="https://t.me/nyxmade_dev">Telegram</a></span><span class="lang"><a href="#" onclick="document.body.classList.remove('en');return false">RU</a><a href="#" onclick="document.body.classList.add('en');return false">EN</a></span></span></nav>
+</div>
+<header>
   <div class="wrap">
-    <div class="langs"><a href="#" onclick="document.body.classList.remove('en');return false">RU</a><a href="#" onclick="document.body.classList.add('en');return false">EN</a></div>
-    <div class="logo"><span class="mark">K</span>Kassa</div>
-    <p lang-ru>Деньги и налоги фрилансера под контролем. Без бухгалтера и подписок.</p>
-    <p lang-en>Your freelance money and taxes, under control. No accountant, no subscription.</p>
-    <a class="btn" href="ССЫЛКА_НА_ПОКУПКУ"><span lang-ru>Купить Kassa</span><span lang-en>Get Kassa</span></a>
+    <div class="hero"><div class="mark">V</div><div>
+    <h1>NYXMADE</h1>
+    <p class="lead" data-ru>Небольшие программы и Telegram-боты. Каждый делает одно дело и делает его хорошо: без регистраций, лишних экранов и обязательной подписки.</p>
+    <p class="lead" data-en>Small apps and Telegram bots. Each one does a single job and does it well: no sign-ups, no clutter, no forced subscription.</p>
+    <a class="btn solid" href="https://t.me/nyxmade_dev"><span data-ru>Канал с новинками</span><span data-en>Updates channel</span></a>
+    <a class="btn" href="#work" style="margin-left:8px"><span data-ru>Смотреть проекты</span><span data-en>See the work</span></a>
+    </div></div>
   </div>
 </header>
 
-<div class="shot"><img src="screens/kassa-desktop.png" alt="Kassa"></div>
+<main class="wrap">
+<section id="work">
+  <h2><span data-ru>Проекты</span><span data-en>Work</span></h2>
+  <div class="grid">
 
-<section class="wrap grid">
-  <div class="f"><h3 lang-ru>Налог считается сам</h3><h3 lang-en>Tax worked out for you</h3>
-    <p lang-ru>Выберите страну, и Kassa подставит ставку. Узбекистан, Россия или своя ставка.</p>
-    <p lang-en>Pick your country and Kassa sets the rate. Uzbekistan, Russia or a custom rate.</p></div>
-  <div class="f"><h3 lang-ru>Сроки и лимит</h3><h3 lang-en>Deadlines and limits</h3>
-    <p lang-ru>Сколько заплатить и до какого числа. Сколько осталось до годового лимита.</p>
-    <p lang-en>How much to pay and by when. How far you are from the yearly limit.</p></div>
-  <div class="f"><h3 lang-ru>Забытые чеки</h3><h3 lang-en>Missing receipts</h3>
-    <p lang-ru>Kassa покажет поступления без чека, пока за них не пришёл штраф.</p>
-    <p lang-en>See payments without a receipt before they turn into a fine.</p></div>
-  <div class="f"><h3 lang-ru>Без интернета</h3><h3 lang-en>Works offline</h3>
-    <p lang-ru>Один HTML-файл. Данные хранятся только у вас, никаких серверов.</p>
-    <p lang-en>One HTML file. Your data stays with you, no servers involved.</p></div>
-  <div class="f"><h3 lang-ru>CSV и резервная копия</h3><h3 lang-en>CSV and backup</h3>
-    <p lang-ru>Выгрузка для таблиц и перенос данных на другое устройство.</p>
-    <p lang-en>Export for spreadsheets, move your data to another device.</p></div>
-  <div class="f"><h3 lang-ru>8 языков</h3><h3 lang-en>8 languages</h3>
-    <p lang-ru>Русский, узбекский, английский, немецкий, французский, испанский, итальянский, польский.</p>
-    <p lang-en>English, German, French, Spanish, Italian, Polish, Russian, Uzbek.</p></div>
-</section>
+    <div class="card wide">
+      <img src="screens/kassa-desktop.png" alt="Kassa">
+      <div>
+        <h3>Kassa</h3>
+        <div class="what"><span data-ru>Деньги и налоги самозанятого</span><span data-en>Freelance income and tax</span></div>
+        <p data-ru>Один HTML-файл, который сам считает налог для Узбекистана и России, напоминает о сроке, ловит поступления без чека и следит за годовым лимитом. Работает без интернета, восемь языков.</p>
+        <p data-en>One HTML file that works out your tax, reminds you of deadlines, spots missing receipts and watches the yearly limit. Works offline, eight languages.</p>
+        <div><a class="btn solid" href="https://t.me/kassa_uz_shop_bot"><span data-ru>Купить в Telegram</span><span data-en>Buy in Telegram</span></a> <a class="btn" href="kassa/"><span data-ru>Подробнее</span><span data-en>Details</span></a></div>
+      </div>
+    </div>
 
-<section class="wrap phone">
-  <img src="screens/kassa-phone.png" alt="Kassa на телефоне">
-  <div>
-    <h2 lang-ru>В кармане тоже</h2><h2 lang-en>In your pocket too</h2>
-    <p lang-ru>Откройте файл на телефоне, и записывайте оплату сразу, как она пришла. Одна кнопка внизу экрана.</p>
-    <p lang-en>Open the file on your phone and log a payment the moment it arrives. One button at the bottom of the screen.</p>
+    <div class="card">
+      <h3>Kuy</h3>
+      <div class="what"><span data-ru>Найти песню по названию или звуку</span><span data-en>Find a song by name or sound</span></div>
+      <p data-ru>Пришлите голосовое или кружок, где играет музыка, и получите карточку песни с отрывком, текстом и ссылками на стриминги.</p>
+      <p data-en>Send a voice note or a clip with music playing and get the song with a preview, lyrics and streaming links.</p>
+      <div><a class="btn" href="https://t.me/kuy_music_uz_bot">@kuy_music_uz_bot</a></div>
+    </div>
+
+    <div class="card">
+      <img src="img/hisob-invoice.png" alt="Hisob" style="max-height:260px;object-fit:cover;object-position:top">
+      <h3>Hisob</h3>
+      <div class="what"><span data-ru>Счета на оплату для фрилансеров</span><span data-en>Invoices for freelancers</span></div>
+      <p data-ru>Пишете работы обычными словами, получаете PDF-счёт с реквизитами Uzcard, Humo или Click и напоминание в день оплаты.</p>
+      <p data-en>Type your work in plain words, get a PDF invoice with your payment details and a reminder on the due date.</p>
+      <div><span class="tag"><span data-ru>Скоро</span><span data-en>Coming soon</span></span></div>
+    </div>
+
+    <div class="card">
+      <img src="img/ish-cv.png" alt="Ish">
+      <h3>Ish</h3>
+      <div class="what"><span data-ru>Резюме в PDF за пять минут</span><span data-en>A PDF résumé in five minutes</span></div>
+      <p data-ru>Отвечаете на вопросы как в переписке и получаете аккуратное резюме на русском, узбекском или английском.</p>
+      <p data-en>Answer a few questions like in a chat and get a neat résumé in Russian, Uzbek or English.</p>
+      <div><span class="tag"><span data-ru>Скоро</span><span data-en>Coming soon</span></span></div>
+    </div>
+
+    <div class="card">
+      <h3>Sarrof</h3>
+      <div class="what"><span data-ru>Курс сума без лишнего</span><span data-en>Uzbek sum rates, nothing else</span></div>
+      <p data-ru>Курс ЦБ Узбекистана на сегодня, конвертер и уведомление, когда доллар дойдёт до нужной цифры.</p>
+      <p data-en>Today's Central Bank rate, a converter and an alert when the dollar hits your number.</p>
+      <div><span class="tag"><span data-ru>Скоро</span><span data-en>Coming soon</span></span></div>
+    </div>
+
+    <div class="card">
+      <h3>So'z</h3>
+      <div class="what"><span data-ru>Слова для IELTS каждый день</span><span data-en>Daily IELTS vocabulary</span></div>
+      <p data-ru>Новые слова с переводом на русский и узбекский, короткие тесты и повторение через 1, 3, 7, 14 и 30 дней.</p>
+      <p data-en>New words with Russian and Uzbek translations, short quizzes and spaced repetition.</p>
+      <div><span class="tag"><span data-ru>Скоро</span><span data-en>Coming soon</span></span></div>
+    </div>
+
+    <div class="card">
+      <h3>Navbat</h3>
+      <div class="what"><span data-ru>Онлайн-запись к мастеру</span><span data-en>Booking for barbers and tutors</span></div>
+      <p data-ru>Мастер за три минуты настраивает услуги и часы, клиенты записываются сами по ссылке, без звонков и переписки.</p>
+      <p data-en>Set up services and hours in three minutes; clients book themselves through a link.</p>
+      <div><span class="tag"><span data-ru>Скоро</span><span data-en>Coming soon</span></span></div>
+    </div>
+
   </div>
 </section>
+</main>
 
-<section class="buy">
-  <h2 lang-ru>Один раз и навсегда</h2><h2 lang-en>Pay once, keep it</h2>
-  <p lang-ru>Без подписки. Файл ваш, обновления бесплатно.</p>
-  <p lang-en>No subscription. The file is yours.</p>
-  <a class="btn" href="ССЫЛКА_НА_ПОКУПКУ"><span lang-ru>Купить Kassa</span><span lang-en>Get Kassa</span></a>
-</section>
-
-<footer>© 2026 Kassa</footer>
-<script>if(/^en/.test(navigator.language)&&!/^ru|^uz/.test(navigator.language))document.body.classList.add('en')</script>
+<div class="wrap">
+  <footer>
+    <span>© 2026 nyxmade. <span data-ru>Все права защищены.</span><span data-en>All rights reserved.</span></span>
+    <span><a href="https://t.me/nyxmade_dev">t.me/nyxmade_dev</a></span>
+  </footer>
+</div>
+<script>if(/^en/.test(navigator.language))document.body.classList.add('en')</script>
 </body>
 </html>

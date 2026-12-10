@@ -1,84 +1,95 @@
 <p align="center">
-  <img src="docs/screens/kassa-desktop.png" alt="Kassa: главный экран" width="820">
-</p>
-
-<h1 align="center">Kassa</h1>
-
-<p align="center">
-  Деньги и налоги фрилансера под контролем. Без бухгалтера и подписок.<br>
-  <a href="#русский">Русский</a> · <a href="#english">English</a>
+  <img src="docs/img/banner.jpg" alt="NYXMADE" width="100%">
 </p>
 
 <p align="center">
-  <a href="ССЫЛКА_НА_ПОКУПКУ"><b>Купить Kassa / Get Kassa</b></a>
+  <a href="https://t.me/nyxmade_dev">Telegram-канал</a> ·
+  <a href="#проекты">Проекты</a> ·
+  <a href="#english">English</a>
 </p>
+
+Меня зовут Nyx, я делаю небольшие программы и Telegram-ботов. Каждый закрывает одну понятную задачу: посчитать налог, найти песню, выставить счёт, записать клиента. Без регистраций, лишних экранов и обязательной подписки. Почти всё говорит на русском, узбекском и английском.
+
+Новое сначала появляется в канале [@nyxmade_dev](https://t.me/nyxmade_dev).
+
+## Проекты
+
+### Kassa — деньги и налоги самозанятого
+
+Учёт доходов, расходов и налогов в одном HTML-файле. Сама считает налог для Узбекистана и России (или по вашей ставке), напоминает о сроке оплаты, ловит поступления без чека и следит за годовым лимитом. Работает без интернета, данные остаются у вас. Восемь языков.
+
+<img src="docs/screens/kassa-desktop.png" alt="Kassa" width="100%">
+
+Купить: [@kassa_uz_shop_bot](https://t.me/kassa_uz_shop_bot) · [подробнее о Kassa](kassa/README.md)
 
 ---
 
-## Русский
+### Kuy — найти песню по названию или по звуку
 
-Kassa появилась из простой задачи: считать налог самозанятого без таблиц и не вспоминать каждый месяц, до какого числа платить. Это один HTML-файл: открываете его в браузере, и всё работает. Без регистрации, без сервера, без интернета. Данные остаются на вашем компьютере или телефоне.
+Пишете название или присылаете голосовое, кружок, видео, где играет музыка. Бот отвечает карточкой песни: обложка, 30-секундный отрывок, текст и ссылки на Spotify, Apple Music, YouTube Music, Яндекс Музыку. Работает и в любом чате через `@kuy_music_uz_bot название`.
 
-### Что умеет
+Открыть: [@kuy_music_uz_bot](https://t.me/kuy_music_uz_bot)
 
-- **Считает налог сам.** Выбираете страну, Kassa подставляет ставку. Есть пресеты для самозанятых в Узбекистане и в России (НПД, с учётом вычета 10 000 ₽), а также своя ставка для любой страны.
-- **Напоминает о сроках.** Сколько заплатить и до какого числа, сколько дней осталось. Оплаченные периоды отмечаются галочкой.
-- **Следит за годовым лимитом.** Показывает, сколько лимита уже использовано, и прогнозирует, когда он закончится при нынешнем темпе.
-- **Ловит забытые чеки.** Отдельно показывает поступления, по которым не выбит чек.
-- **Предупреждает о зависимости от одного клиента,** если он приносит слишком большую долю дохода.
-- **График по месяцам:** доход, налог и расходы за год.
-- **Выгрузка в CSV** для таблиц и **резервная копия в JSON**, чтобы перенести данные на другое устройство.
-- **8 языков:** русский, узбекский, английский, немецкий, французский, испанский, итальянский, польский.
-- Работает на телефоне так же, как на компьютере.
+---
 
-<p align="center">
-  <img src="docs/screens/kassa-phone.png" alt="Kassa на телефоне" width="300">
-</p>
+### Hisob — счета на оплату для фрилансеров
 
-### Почему один файл
+Пишете боту клиента и список работ обычными словами («Сайт 3 млн», «Перевод 10 x 50k»), получаете аккуратный PDF со своими реквизитами Uzcard, Humo или Click. В день срока бот напомнит, если деньги не пришли, и даст вежливый текст для клиента.
 
-Бухгалтерские сервисы просят деньги каждый месяц, а таблицу всё равно приходится допиливать самому. Kassa покупается один раз. Файл можно положить в облако, на флешку или в заметки, и он будет работать через пять лет так же, как сегодня.
+<img src="docs/img/hisob-invoice.png" alt="Пример счёта Hisob" width="360">
 
-### Как получить
+Скоро в Telegram.
 
-Полная версия продаётся здесь: **[ССЫЛКА_НА_ПОКУПКУ](ССЫЛКА_НА_ПОКУПКУ)**.
-После покупки вы получаете файл `kassa.html`. Откройте его в любом современном браузере (Chrome, Safari, Firefox, Edge).
+---
 
-### Вопросы
+### Ish — резюме в PDF за пять минут
 
-Пишите в [Issues](../../issues) или на почту, указанную на странице покупки.
+Бот задаёт несколько вопросов, вы отвечаете как в переписке и получаете готовое резюме на русском, узбекском или английском. Можно добавить фото. Два оформления: классическое и современное.
+
+<img src="docs/img/ish-cv.png" alt="Резюме из Ish" width="100%">
+
+Скоро в Telegram.
+
+---
+
+### Sarrof — курс сума без лишнего
+
+Официальный курс Центробанка Узбекистана на сегодня, конвертер любых сумм и уведомление, когда доллар дойдёт до нужного вам курса. Утром может сам присылать свежий курс.
+
+Скоро в Telegram.
+
+---
+
+### So'z — слова для IELTS каждый день
+
+Несколько новых слов в день с переводом на русский и узбекский и примером, потом короткий тест. Слово возвращается через 1, 3, 7, 14 и 30 дней, пока не запомнится.
+
+Скоро в Telegram.
+
+---
+
+### Navbat — онлайн-запись к мастеру
+
+Барбер, мастер маникюра или репетитор за три минуты настраивает услуги и часы работы и получает ссылку. Клиент сам выбирает услугу, день и время. Мастеру сразу приходит сообщение о новой записи, клиенту — напоминание за два часа.
+
+Скоро в Telegram.
+
+---
+
+## Об этом репозитории
+
+Здесь лежат описания, скриншоты и сайт-витрина. Исходный код программ и ботов закрыт: это продукты, которые я продаю или собираюсь продавать. Все права на них принадлежат мне, подробности в [LICENSE.md](LICENSE.md).
+
+Нашли ошибку или есть идея — напишите в [Issues](../../issues) или в [канал](https://t.me/nyxmade_dev).
 
 ---
 
 ## English
 
-Kassa keeps track of income, expenses and taxes for freelancers and the self-employed. It is a single HTML file: open it in a browser and you are done. No sign-up, no server, works offline. Your data stays on your own computer or phone.
+I'm Nyx. I make small apps and Telegram bots that each do one job well: track your freelance tax, find a song by its sound, send a client an invoice, let customers book an appointment. No sign-ups, no clutter, most of them speak Russian, Uzbek and English.
 
-### What it does
+**Kassa** (offline income and tax tracker, [@kassa_uz_shop_bot](https://t.me/kassa_uz_shop_bot)) · **Kuy** (music finder, [@kuy_music_uz_bot](https://t.me/kuy_music_uz_bot)) · **Hisob** (PDF invoices) · **Ish** (PDF résumés) · **Sarrof** (Uzbek sum exchange rates) · **So'z** (IELTS vocabulary) · **Navbat** (appointment booking).
 
-- **Works out the tax for you.** Pick your country and Kassa sets the rate. Presets for the self-employed in Uzbekistan and Russia, plus a custom rate for anywhere else.
-- **Reminds you of deadlines.** How much to pay, by when, and how many days are left. Tick periods off as you pay them.
-- **Watches the yearly limit** and projects when you will hit it at your current pace.
-- **Catches missing receipts** by listing payments you have not issued a receipt for.
-- **Warns you when one client** brings in too large a share of your income.
-- **Monthly chart** of income, tax and expenses.
-- **CSV export** for spreadsheets and **JSON backup** to move your data to another device.
-- **8 languages:** English, German, French, Spanish, Italian, Polish, Russian, Uzbek.
-- Works on a phone just as well as on a laptop.
+Source code is closed; this repository holds descriptions, screenshots and the showcase site. Updates: [t.me/nyxmade_dev](https://t.me/nyxmade_dev).
 
-### Why a single file
-
-Accounting apps charge every month, and spreadsheets need setting up. Kassa is a one-time purchase. Keep the file in the cloud, on a USB stick or anywhere you like, and it will work the same in five years as it does today.
-
-### Get it
-
-The full version is available here: **[BUY_LINK](ССЫЛКА_НА_ПОКУПКУ)**.
-You will receive `kassa.html`. Open it in any modern browser (Chrome, Safari, Firefox, Edge).
-
-### Questions
-
-Open an [issue](../../issues) or use the e-mail on the purchase page.
-
----
-
-<sub>© 2026 Kassa. Все права защищены / All rights reserved. Это страница продукта, исходный код программы здесь не публикуется. Условия использования: [LICENSE.md](LICENSE.md).</sub>
+<sub>© 2026 nyxmade. Все права защищены / All rights reserved.</sub>
