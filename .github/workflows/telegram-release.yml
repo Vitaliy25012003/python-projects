@@ -1,0 +1,47 @@
+# Posts every published GitHub release to the Telegram channel @nyxmade_dev.
+# Setup once: Settings -> Secrets and variables -> Actions -> New repository secret
+#   TELEGRAM_BOT_TOKEN = token of the bot that is an admin of the channel
+name: Release to Telegram
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Text to post (manual test)"
+        required: true
+        default: "Test from GitHub"
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      CHANNEL: "@nyxmade_dev"
+      TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - name: Build message
+        id: msg
+        env:
+          REPO: ${{ github.repository }}
+          NAME: ${{ github.event.release.name || github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
+          URL: ${{ github.event.release.html_url }}
+          MANUAL: ${{ github.event.inputs.text }}
+        run: |
+          if [ -n "$MANUAL" ]; then
+            printf '%s' "$MANUAL" > msg.txt
+          else
+            # Telegram limit is 4096 chars; keep the release notes short.
+            NOTES=$(printf '%s' "$BODY" | head -c 3000)
+            printf 'Новая версия: %s\n%s\n\n%s\n\n%s' "${REPO#*/}" "$NAME" "$NOTES" "$URL" > msg.txt
+          fi
+      - name: Send to Telegram
+        run: |
+          if [ -z "$TOKEN" ]; then echo "TELEGRAM_BOT_TOKEN is not set"; exit 1; fi
+          curl -sS --fail-with-body "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --form-string "chat_id=${CHANNEL}" \
+            --form-string "text=$(cat msg.txt)" > /dev/null
